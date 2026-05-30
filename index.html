@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+    font-family:'Georgia',serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    max-width:700px;
+    background:rgba(255,255,255,0.08);
+    padding:40px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 30px rgba(0,0,0,0.3);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+#letter{
+    white-space:pre-line;
+    line-height:1.8;
+    font-size:18px;
+}
+
+.cursor{
+    animation:blink .8s infinite;
+}
+
+@keyframes blink{
+    50%{opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>To Gwy ❤️</h1>
+    <div id="letter"></div>
+</div>
+
+<script>
+const text = `hi gwy:) 
+
+idk where to start, but you've been on my mind lately, i'm sorry if i haven't talked to you for 
+a while it's js my mind be messing w me:) so many things that have been bothering me and ended 
+up isolating myself, it made me distance myself away from u also bcs of our fight. recently. it 
+made me realize na that everytime na my gna open ko simo naga lead lang sa arguments. so i thought 
+it would be better if ikeep konlg tanan haha. 
+
+I hope you're doing well:) take care and enjoy your FSY:)
+
+drew.❤️`;
+
+let i = 0;
+const speed = 40;
+const letter = document.getElementById("letter");
+
+function typeWriter() {
+    if (i < text.length) {
+        letter.innerHTML = text.substring(0, i + 1) +
+        '<span class="cursor">|</span>';
+        i++;
+        setTimeout(typeWriter, speed);
+    } else {
+        letter.innerHTML = text;
+    }
+}
+
+typeWriter();
+</script>
+
+</body>
+</html>
